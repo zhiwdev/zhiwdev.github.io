@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI agents now draft and recommend across commercial analytics. Where humans must stay in the loop — definitions, assumptions, causality, consequences — and how to design the loop so it actually works.">
+    <meta property="og:title" content="Keeping Humans in the Loop: Commercial Analytics in the Age of AI">
+    <meta property="og:description" content="Agents draft and recommend. Humans own the assumptions — and the decisions that can't be undone.">
+    <meta property="og:type" content="article">
+    <title>Keeping Humans in the Loop: Commercial Analytics in the Age of AI • Zhi Wang</title>
+    <link rel="stylesheet" href="../../styles.css">
+    <style>
+        .diagram-label {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin: 40px 0 12px;
+        }
+        .diagram-label.red { color: var(--red); }
+        .compare-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 32px 0;
+            font-size: 15px;
+        }
+        .compare-table th, .compare-table td {
+            border: 1px solid var(--ink);
+            padding: 12px 16px;
+            text-align: left;
+            vertical-align: top;
+            line-height: 1.5;
+        }
+        .compare-table thead th {
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+        .compare-table thead th:last-child { color: var(--red); }
+        .compare-table .row-label {
+            display: block;
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--gray);
+            margin-bottom: 4px;
+        }
+        .compare-table .tier-name { font-weight: 700; white-space: nowrap; }
+        .tier {
+            display: grid;
+            grid-template-columns: 180px 1fr;
+            gap: 24px;
+            border-top: 1px solid var(--ink);
+            padding: 20px 0;
+            margin: 0;
+        }
+        .tier:last-of-type { border-bottom: 1px solid var(--ink); }
+        .tier-kicker {
+            color: var(--red);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 6px;
+        }
+        .tier-name { font-weight: 700; font-size: 17px; line-height: 1.35; }
+        .tier p { margin: 0 0 10px; line-height: 1.6; }
+        .tier p:last-child { margin-bottom: 0; }
+        .questions-box {
+            border: 1px solid var(--ink);
+            border-left: 4px solid var(--red);
+            background: #fafafa;
+            margin: 32px 0;
+            padding: 18px 20px;
+        }
+        .questions-box .q { margin: 0 0 10px; line-height: 1.6; }
+        .questions-box .q:last-child { margin-bottom: 0; }
+        .questions-box .q-num { color: var(--red); font-weight: 700; }
+        .fine-print {
+            font-size: 13.5px;
+            font-style: italic;
+            color: var(--gray);
+            line-height: 1.6;
+            margin-top: 32px;
+        }
+        @media (max-width: 768px) {
+            .tier { grid-template-columns: 1fr; gap: 8px; }
+            .compare-table { font-size: 13.5px; }
+            .compare-table th, .compare-table td { padding: 10px 12px; }
+            .compare-table .tier-name { white-space: normal; }
+        }
+    </style>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XLRJQ6YV95"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-XLRJQ6YV95');
+    </script>
+</head>
+
+<body>
+    <div class="page">
+        <header class="topbar">
+            <a class="brand" href="../../index.html">ZHI WANG</a>
+            <nav>
+                <ul>
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../../bio.html">Bio</a></li>
+                    <li><a href="../../blog/" class="active">Blog</a></li>
+                    <li><a href="../../apps/">Apps &amp; Open Source</a></li>
+                    <li><a href="../../publications.html">Publications</a></li>
+                    <li><a href="../../index.html#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main>
+            <section class="section post">
+                <div class="sec-label"><a class="sec-back" href="../#ai">AI Learning</a> · Agentic Analytics</div>
+                <div>
+                    <h2>Keeping Humans in the Loop: Commercial Analytics in the Age of AI</h2>
+                    <p class="post-meta">2026-10-31</p>
+
+                    <blockquote class="pull-quote">A human in the loop is not a control. A human at the right
+                        gate, with evidence they're actually looking — that's a control.</blockquote>
+
+                    <p>Start with an honest inventory of what AI agents actually do in commercial analytics
+                        today. They prep reps before calls and flag what was said on them. They pre-check
+                        promotional content. They draft the first pass of a brand performance analysis and
+                        suggest the next best action. Draft and recommend — not decide and act.</p>
+                    <p>Nothing credible runs at full autonomy where it matters — quotas, incentive compensation design, promotional claims, media
+                        budget reallocation. Gartner predicts more than 40% of agentic AI projects will be
+                        cancelled by the end of 2027, and calls the gap between the thousands of vendors
+                        claiming agents and the roughly 130 genuinely agentic ones "agent washing." So the
+                        question isn't whether to keep humans in the loop. It's where the loop actually holds.</p>
+                    <p>One thing before any design talk: accountability cannot be delegated. An agent can
+                        draft, recommend, and act inside its tier — but when the forecast is wrong, the claim
+                        is misleading, or the payout is unfair, there is no model to hold responsible. "The
+                        agent did it" is not a defense, in front of a regulator, a tribunal, or a customer.
+                        The responsibility terminates at a person with a name. Every gate below exists to make
+                        sure that person actually exercised judgment — not just inherited the blame.</p>
+
+                    <h3>The uncomfortable evidence: the loop fails by default</h3>
+                    <p>Human-in-the-loop, as commonly deployed, has been tested. It often fails.</p>
+                    <p>In a 2024 PLoS ONE study (Sele &amp; Chugunova, N=292), adding a human monitor to an
+                        algorithm increased uptake by 7 percentage points while <em>decreasing</em> accuracy —
+                        and the monitors were least likely to intervene on the largest errors. Sit with that
+                        last part: human oversight was weakest exactly where the algorithm was most wrong. In
+                        mammography (Dratsch and colleagues, <em>Radiology</em>, 2023), wrong AI suggestions dragged down even readers with more than 15 years of
+                        experience (the study's deliberately-wrong rate was far above real deployment, so read
+                        the direction, not the magnitude). Explanations don't fix it: Buçinca and colleagues
+                        showed that showing people <em>why</em> the model said something does not reduce
+                        overreliance — cognitive-forcing designs do, and users rate those designs worst.
+                        Friction is the feature, and people hate it.</p>
+                    <p>And when the loop is pure decoration, you get Deloitte Australia: a A$440k government
+                        report that shipped with fabricated references and an invented quote attributed to a
+                        federal court judge. One academic reader found around twenty bad citations after
+                        publication. Deloitte refunded part of the fee. The failure wasn't the model. It was
+                        that no reviewer checked the sources before the report went out, so the first real
+                        check was done by an outside reader.</p>
+                    <p>One honesty note, because a post arguing "show me the evidence" has to show its own:
+                        there is no controlled study of human-in-the-loop effectiveness inside commercial
+                        analytics itself. Every controlled result above is imported — radiology, lab
+                        prediction tasks, forecasting research. The mechanisms transfer. The effect sizes are
+                        my bet, and I'd rather say that here than have a sharp reader say it for me.</p>
+                    <p>My view: an unmonitored monitor is a liability sponge. The human absorbs accountability
+                        while adding no signal — the worst arrangement available, because the responsibility is
+                        real and the judgment is fictional. If your loop can't show evidence that it changes
+                        outcomes, it's decoration, and the person inside it still answers for the result.</p>
+
+                    <h3>Where the human actually has to be: four gates</h3>
+
+                    <div class="tier">
+                        <div><span class="tier-kicker">Gate 1</span><span class="tier-name">Definitions</span></div>
+                        <div>
+                            <p>The most important human work happens before the agent runs. Salesforce's
+                                "Customer Zero" case is the vendor grading its own homework, so read it as a
+                                claim with a plausible mechanism rather than a benchmark: their Tableau agent
+                                scored 30–45% accurate when it had to infer definitions — pipeline, coverage,
+                                win rate — at runtime, and over 85% on 200+ real questions after humans encoded
+                                governed definitions, verified Q&amp;A pairs, and structured evals.</p>
+                            <p>The semantic layer is the loop that matters most, and nobody prompts their way
+                                to it. It's built by humans arguing about what "active HCP" means before
+                                anyone writes a prompt. That argument <em>is</em> the control.</p>
+                        </div>
+                    </div>
+
+                    <div class="tier">
+                        <div><span class="tier-kicker">Gate 2</span><span class="tier-name">Assumptions</span></div>
+                        <div>
+                            <p>Agents can run the model; humans own the assumptions. If you sign off on
+                                numbers but don't build models, here's your permission structure: you don't
+                                audit the model, you audit the assumptions.</p>
+                            <p>The measured evidence — on humans adjusting statistical forecasts — is humbling.
+                                Fildes and colleagues, across more than 60,000 forecasts in four companies,
+                                found adjustments helped on average, but small, frequent adjustments
+                                <em>reduced</em> accuracy; large adjustments for events the model couldn't see
+                                improved it; and upward, optimistic adjustments often hurt. The tool that
+                                makes this visible is Forecast Value Added: did the adjustment beat the
+                                unadjusted number, or not?</p>
+                            <p>In practice the line is easy to state. A demand model trained on history
+                                cannot see a competitor's launch next quarter, a policy change that resets the
+                                market, or a supply disruption. Those are the large, informed adjustments the
+                                evidence says improve forecasts. The weekly nudge of a few percent because the
+                                number "feels low" is the kind that makes them worse. An agent will happily make
+                                both kinds. It can't tell them apart, so a human has to.</p>
+                            <p>My proposal — and it is a proposal, because nobody has published this for agent
+                                overrides yet: run FVA in both directions. Score the human's overrides of the
+                                agent, and the agent's overrides of the statistical baseline, with the same
+                                ruler. Here's why it should work anyway: the audit doesn't care who made the
+                                adjustment. It only cares whether the adjustment added value.</p>
+                        </div>
+                    </div>
+
+                    <div class="tier">
+                        <div><span class="tier-kicker">Gate 3</span><span class="tier-name">Causality</span></div>
+                        <div>
+                            <p>The model sends reps to doctors who were already going to prescribe. Then the
+                                dashboard credits the visit.</p>
+                            <p>That's the plain-language version of the deepest trap in commercial analytics.
+                                (Analysts will recognize the mechanism: propensity is not persuadability. I was
+                                trained in epidemiology, and there this is confounding by indication: the
+                                "treatment" went to the people already headed for the outcome.)
+                                Agents narrate drivers fluently, and a fluent narrative is a hypothesis, not a
+                                finding. Marketing mix output is correlation until an experiment proves
+                                causation; branded search absorbing credit for demand that was already coming
+                                is the classic example.</p>
+                            <p>My view: this gate is where domain training earns its keep. The agent has only
+                                ever seen correlations. It cannot tell you which ones would survive an
+                                experiment. A human who understands causal structure can.</p>
+                        </div>
+                    </div>
+
+                    <div class="tier">
+                        <div><span class="tier-kicker">Gate 4</span><span class="tier-name">Consequences</span></div>
+                        <div>
+                            <p>Some decisions are one-way doors, and this gate is where the accountable human
+                                is not a design preference but a fact. Promotional claims and anything
+                                entering medical-legal-regulatory review: the agent may pre-check and tier
+                                the risk with a red/yellow/green triage, but the substantive decision stays
+                                human. The adjacent evidence points the same way: a 2025 Klick/Momentum survey
+                                found 65% of respondents distrust AI for creating regulatory submissions, with
+                                hallucinations the top concern at 40%. That's a small sample (n=40) and a
+                                neighboring use case, not promotional review itself, so it's directional at
+                                best.</p>
+                            <p>Incentive compensation splits the same way. The <em>calculation</em> can be
+                                automated at scale — ZS reports 45,000+ reps and $2.5B+ in payouts managed
+                                annually. The <em>design</em> — territory potential, payer mix, who bears a bad
+                                book — is where accountability sits, which is why it stays human, co-owned with
+                                HR and Finance rather than decided by analytics alone. Territory realignment
+                                and launch forecast sign-off sit at the same tier. These gates don't replace
+                                your company's AI governance council; they plug into it, with Legal,
+                                Compliance, and Medical as co-owners at the top tier.</p>
+                            <p>Air Canada learned the adjacent lesson in a tribunal: the company was liable for
+                                its chatbot's invented bereavement policy. Whatever your agent tells an HCP,
+                                your company said it — and inside the company, some named person owns having
+                                let it say it. The gate isn't there to slow the agent down. It's there so the
+                                person who will answer for the decision actually made it.</p>
+                        </div>
+                    </div>
+
+                    <h3>Design the loop like a control system</h3>
+                    <p>Start with tiers, and state the rule behind them once: an action escalates by its
+                        <em>arguments</em> — dollar size, irreversibility, external exposure — not by its
+                        workflow label. A $200 budget shift and a $2M one are not the same action. A routine
+                        list refresh and a target-list lock are not the same list.</p>
+
+                    <table class="compare-table">
+                        <thead>
+                            <tr><th>Tier</th><th>What runs there</th><th>The human's job</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td class="tier-name">T0 — Auto, logged</td>
+                                <td>Scheduled refreshes, standard brand packs from governed semantic models, anomaly alerts</td>
+                                <td>Human-over-the-loop: weekly sampled audit, full trace retained</td></tr>
+                            <tr><td class="tier-name">T1 — Notify &amp; proceed</td>
+                                <td>Draft business-review narratives (internal), HCP list refreshes within approved rules, MMM scenario runs</td>
+                                <td>Named owner notified, one-click rollback; narrative labelled "agent draft — drivers unchecked" until reviewed</td></tr>
+                            <tr><td class="tier-name">T2 — Named human approves before it ships</td>
+                                <td>Target-list locks, quota/IC calculation releases, forecast submission, external content entering MLR, budget shifts below materiality</td>
+                                <td>Reviewer sees data + agent rationale, records own judgment and override reasons; maker ≠ checker. (Cycle-based: approval happens at the release gate in the IC calendar, not in real time.)</td></tr>
+                            <tr><td class="tier-name">T3 — Multi-party / never delegate</td>
+                                <td>IC plan design, territory realignment, launch forecast sign-off, budget shifts above materiality, off-label-adjacent messaging, anything regulator-submitted</td>
+                                <td>Committee approval; decision record + assumption log mandatory; agent output is evidence, never the decision</td></tr>
+                        </tbody>
+                    </table>
+
+                    <p>Then staff it. Gate review is the most expensive labor in the building, and it has to be
+                        a budgeted line — named reviewers, a funded fraction of their time per gate — or the
+                        gates get staffed by whoever is free, which is to say nobody. And since most teams
+                        buy these systems rather than build them, much of loop design is really a vendor
+                        checklist to demand in the contract: audit logs you can export, override tooling that
+                        records reasons rather than just clicks, trace retention long enough to reconstruct a
+                        decision, escalation routing you can configure, and tier defaults set by you — not
+                        shipped by them. I build agent pipelines myself, and the lesson I'd pass on is
+                        that every item on that list is cheap to demand up front and expensive to add
+                        later.</p>
+                    <p>Finally, measure the loop itself — and distrust the measures. The standing metrics:
+                        agreement rate, override rate, seconds-per-review (if it's nine seconds, nobody read
+                        it), seeded-error catch rate, escalation rate. Two caveats, because this post holds
+                        its own controls to its own standard. Seeded canaries catch the failures you
+                        imagined; pair them with real incident review or the catch rate is false comfort.
+                        And every one of these metrics can be gamed the week it's dashboarded — Goodhart
+                        applies to the watchers too — so pair each with a downstream accuracy check. A few
+                        mechanics that survive contact with production: maker-checker enforced at the
+                        execution boundary, not in a prompt. The reviewer records their own estimate
+                        <em>before</em> seeing the agent's number — knowing this decays into ritual under
+                        workload, which is why it belongs at T2 and T3, not on every draft. Autonomy is
+                        earned: start agents at T2, promote them on demonstrated accuracy, demote
+                        automatically after an incident or a drift alarm. And an escalation rate near zero
+                        is a warning sign, not a success metric — any reviewer must be able to escalate
+                        without penalty.</p>
+                    <p>If you sit in the T2/T3 chair as a consumer of analytics rather than a producer, you
+                        don't need any of the machinery above. You need three questions:</p>
+
+                    <div class="questions-box">
+                        <p class="q"><span class="q-num">1.</span> What changed since last cycle, and why?</p>
+                        <p class="q"><span class="q-num">2.</span> What's the biggest assumption — and what happens to the number if it's wrong?</p>
+                        <p class="q"><span class="q-num">3.</span> What did the model recommend last time, and was it right?</p>
+                    </div>
+
+                    <p>You don't interrogate the model. Those three questions interrogate the loop.</p>
+
+                    <table class="compare-table">
+                        <thead>
+                            <tr><th></th><th>A decorative loop</th><th>A working control</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><span class="row-label">Placement</span></td>
+                                <td>Wherever the workflow already had an approver</td>
+                                <td>At the gates where errors are expensive: definitions, assumptions, causality, consequences</td></tr>
+                            <tr><td><span class="row-label">Evidence</span></td>
+                                <td>"A human reviewed it"</td>
+                                <td>Override log, seeded-error catch rate, seconds-per-review</td></tr>
+                            <tr><td><span class="row-label">Failure mode</span></td>
+                                <td>Rubber stamp; liability sponge</td>
+                                <td>Reviewer fatigue — managed by tiering, not by reviewing everything</td></tr>
+                            <tr><td><span class="row-label">When it breaks</span></td>
+                                <td>You find out from a customer, a tribunal, or an auditor</td>
+                                <td>The loop's own metrics fire first</td></tr>
+                        </tbody>
+                    </table>
+
+                    <p>A note for readers of my AI-Native Team series: the assumption log at T2 and T3 is the
+                        <a href="ai-native-team-part2.html">decision record from Part 2</a> wearing a
+                        commercial-analytics hat — same template, same reason. An agent's draft never feeds
+                        the next draft until a person has approved it.</p>
+
+                    <h3>Start here: the one-month touch log</h3>
+                    <p>Pick one recurring analysis your team already runs with an agent. For one month, log
+                        every human touch: every intervention, every override, every escalation — and what it
+                        changed. Then read the log honestly. If the touches changed nothing, your loop is
+                        decorative, and now you know where to rebuild it. If the touches caught real errors,
+                        you have your Forecast Value Added baseline and your case for staffing the gates
+                        properly. Either way, you stop arguing from vibes. And the log answers the question
+                        that matters most when something goes wrong later: who actually exercised judgment
+                        here? That person is the accountable one. The loop's whole job is to make sure being
+                        accountable was a real act — not a default setting.</p>
+
+                    <p class="fine-print">This post describes general patterns in commercial analytics.
+                        Examples are drawn from published sources or are synthetic, and nothing here describes
+                        any current or former employer's systems, programs, data, or plans. All views are my
+                        own.</p>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>© 2026 Zhi Wang • Designed with intention and care</p>
+        </footer>
+    </div>
+    <script src="../../site-config.js"></script>
+</body>
+
+</html>
