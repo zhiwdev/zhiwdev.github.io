@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="When everyone has the same AI model, the model isn't your edge. What the research says about AI sameness, and five habits for keeping your own voice.">
+    <title>Same Model, Different Voice, Different Outputs • Zhi Wang</title>
+    <link rel="stylesheet" href="../../styles.css">
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XLRJQ6YV95"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-XLRJQ6YV95');
+    </script>
+</head>
+
+<body>
+    <div class="page">
+        <header class="topbar">
+            <a class="brand" href="../../index.html">ZHI WANG</a>
+            <nav>
+                <ul>
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../../bio.html">Bio</a></li>
+                    <li><a href="../../blog/" class="active">Blog</a></li>
+                    <li><a href="../../apps/">Apps &amp; Open Source</a></li>
+                    <li><a href="../../publications.html">Publications</a></li>
+                    <li><a href="../../index.html#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main>
+            <section class="section">
+                <div class="sec-label"><a class="sec-back" href="../#ai">AI Learning</a></div>
+                <div>
+                    <h2>Same Model, Different Voice, Different Outputs</h2>
+                    <p class="post-meta">2026-12-11</p>
+
+                    <blockquote class="pull-quote">When everyone has the same model, the model isn't your edge.
+                        What you bring to it is.</blockquote>
+
+                    <p>Clean writing used to be a signal. A well-built memo or deck told you
+                        someone had done the thinking. That signal is weakening.</p>
+
+                    <p>Take a hypothetical: uptake stalls in one region. A model can give you a clean paragraph
+                        about how payer mix affects a launch. It doesn't know why uptake stalled <em>there</em>:
+                        what the field team heard or which data feed you stopped trusting last spring. Those
+                        details are the analysis. The clean paragraph only looks like it. And a peer asking the same question may get
+                        much the same paragraph.</p>
+
+                    <p>Researchers have measured how alike the models' own answers are. Ask a language
+                        model to "write a metaphor about time." Then ask 25 different models, 50 times each.
+                        That's what the team behind a 2025 paper called "Artificial Hivemind" did, and when they
+                        <a href="https://arxiv.org/html/2510.22954v2">plotted the 1,250 answers</a>, two groups
+                        stood out: a big one around "time is a river" and a smaller one around "time is a
+                        weaver." Different companies, different models, and a lot of rivers.</p>
+
+                    <p>Enterprise spending on those models is concentrated, too.
+                        <a href="https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/">Menlo
+                        Ventures' 2026 report</a>, drawing on a spending-weighted survey of US enterprise
+                        decision-makers, estimates that Anthropic, OpenAI, and Google together accounted for about 95%
+                        of enterprise spending on large language model (LLM) APIs. Menlo invests in Anthropic,
+                        so weigh the number accordingly.</p>
+
+                    <p>This is Part 1 of four on what this sameness means for analytics work.</p>
+
+                    <h3>Better alone, narrower together</h3>
+                    <p>Start with a
+                        <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11244532">2024 experiment in
+                        <em>Science Advances</em></a>. In it, 293 people wrote short stories and 600 evaluators
+                        rated them. Writers who could request up to five story ideas from GPT-4 produced stories
+                        rated 8.1% more novel and 9.0% more useful than writers working alone, and writers with
+                        lower pre-task creativity scores gained more. But the AI-assisted stories were also more similar to
+                        each other. The authors put it in one line: "writers are individually better off, but
+                        collectively a narrower scope of novel content is produced."</p>
+
+                    <p>Brainstorming shows the same pattern. A
+                        <a href="https://mackinstitute.wharton.upenn.edu/2025/new-in-nature-chatgpt-decreases-idea-diversity-in-brainstorming/">reanalysis
+                        in <em>Nature Human Behaviour</em></a> found that the drop in idea diversity with ChatGPT
+                        was statistically significant in 37 of 45 comparisons. In one toy-design task, the
+                        same name turned up nine times in the ChatGPT condition: "Build-a-Breeze Castle."</p>
+
+                    <p>Ideas converge, and so does how we sound. In
+                        <a href="https://arxiv.org/abs/2502.11266">another study</a>, now also published in
+                        <em>Nature Human Behaviour</em>, models polished or rewrote human text. The rewrites
+                        generally kept the core content, but variation in writing complexity dropped by 21% to
+                        50% across datasets and models.</p>
+
+                    <p>Those are lab studies. Outside the lab, an analysis of more than 15 million
+                        English-language PubMed abstracts estimated that
+                        <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12219543/">at least 13.5% of 2024
+                        biomedical abstracts were processed with LLMs</a>. The tell was vocabulary: "delves"
+                        showed up 28 times as often as expected. That shows how far the tools have spread into
+                        scientific writing, not that the writing converged.</p>
+
+                    <h3>Where the sameness gets in</h3>
+                    <p>Different models often give similar answers, so switching models may help less than
+                        you'd hope. Across the open-ended prompts the Hivemind authors used to compare models, an
+                        automated measure of
+                        how alike different models' answers were
+                        <a href="https://arxiv.org/html/2510.22954v2">averaged about 0.71 to 0.82</a>, where higher
+                        means more alike, with some model pairs notably higher.</p>
+
+                    <p>One detail from the research matters most here. In a
+                        <a href="https://arxiv.org/abs/2309.05196v3">controlled essay-writing study</a>, people
+                        wrote alone, with an older raw model (GPT-3), or with a model tuned to follow
+                        instructions (InstructGPT). Only the instruction-tuned group showed a statistically
+                        significant drop in essay diversity. In that experiment, at least, the extra sameness came
+                        mainly from the model's text that people kept.</p>
+
+                    <p>My view: what matters is where in the work you let AI in. If the sameness rides in on the
+                        model text you keep, your own first take is the part to protect.</p>
+
+                    <h3>Polish tells you less now</h3>
+                    <p>Hiring data shows the signal weakening. Economists studying coding-related jobs on
+                        Freelancer.com <a href="https://arxiv.org/abs/2511.08785">found that</a>, before
+                        ChatGPT's release, employers showed a higher estimated willingness to pay for workers who
+                        sent more tailored proposals. That premium fell sharply afterward. In their simulation of
+                        a world where written applications signal nothing at all, the share of hires going to
+                        top-quintile workers falls about 19%, and the share going to bottom-quintile workers
+                        rises about 14%. That's a simulation, not an observed outcome. Tailoring isn't
+                        polish, but the logic carries: when effort is cheap to fake, it signals less.</p>
+
+                    <p>My view: in pharma commercial analytics, the textbook version of a launch or a forecast
+                        is exactly what a model does well. In the stalled-region example, the useful analysis
+                        lives in the details it can't supply.</p>
+
+                    <h3>What this doesn't prove</h3>
+                    <p>Most of these studies use short, creative tasks and recruited participants, not months
+                        of real work. And measuring sameness is harder than it looks. A
+                        <a href="https://arxiv.org/abs/2611.21519">November 2026 preprint</a> showed that some
+                        automated similarity scores can be dominated by text length, and controlling for length
+                        erased an apparent group-specific shift in Reddit comments and the apparent
+                        homogenization on technical Stack Exchange sites. So I don't treat any single number above as settled.</p>
+
+                    <p>What I do take from them is a pattern that keeps showing up across different studies: AI help can lift individual work while making the group's output more alike.
+                        That's a reason to use it, and a reason not to stop there.</p>
+
+                    <h3>Five habits that keep your voice</h3>
+                    <p>None of this means using AI less. The habits below are about where it comes in.</p>
+
+                    <div class="flow">
+                        <div class="flow-step">
+                            <div class="flow-num">01</div>
+                            <div class="flow-name">Your take</div>
+                            <div class="flow-artifacts">Before the prompt</div>
+                        </div>
+                        <div class="flow-arrow"><span>→</span></div>
+                        <div class="flow-step">
+                            <div class="flow-num">02</div>
+                            <div class="flow-name">Your context</div>
+                            <div class="flow-artifacts">In the prompt</div>
+                        </div>
+                        <div class="flow-arrow"><span>→</span></div>
+                        <div class="flow-step">
+                            <div class="flow-num">03</div>
+                            <div class="flow-name">Your choice</div>
+                            <div class="flow-artifacts">Among the options</div>
+                        </div>
+                        <div class="flow-arrow"><span>→</span></div>
+                        <div class="flow-step">
+                            <div class="flow-num">04</div>
+                            <div class="flow-name">Your edit</div>
+                            <div class="flow-artifacts">On the draft</div>
+                        </div>
+                        <div class="flow-arrow"><span>→</span></div>
+                        <div class="flow-step">
+                            <div class="flow-num">05</div>
+                            <div class="flow-name">Your name</div>
+                            <div class="flow-artifacts">On what ships</div>
+                        </div>
+                    </div>
+
+                    <p><strong>Think before you prompt.</strong> Write your own first take, even five rough
+                        bullets, before you open the chat. One of the brainstorming researchers
+                        <a href="https://knowledge.wharton.upenn.edu/article/does-ai-limit-our-creativity/">recommends
+                        the same</a>: start with human ideas before bringing AI in. If all you have is a question,
+                        write that down. In the stalled-region example, start with the regional data and what the
+                        field team heard. Now the model has a job you can
+                        check.</p>
+
+                    <p><strong>Bring what the model can't have.</strong> Your data, your meeting notes, the
+                        specific objection a customer raised, the number that surprised you. A bare prompt gives
+                        the model nothing of yours to work from. A prompt with your context gives it facts no
+                        other user has.</p>
+
+                    <p><strong>Ask for the spread, not the answer.</strong> Instead of "give me a headline," ask
+                        for several very different ones. One method,
+                        <a href="https://arxiv.org/abs/2510.01171">Verbalized Sampling</a>, asks the model for
+                        several options with probability estimates: "give me five angles and estimate how likely
+                        each is." Its authors report 1.6 to 2.1 times as much diversity in creative writing as a
+                        direct prompt. Then you choose, and the choosing is the part that's yours.</p>
+
+                    <p><strong>Edit against the defaults.</strong> Keep a short list of your model's tics: the
+                        words it loves, the three-part lists, the tidy closing summary. When a draft comes back,
+                        cut those first. If a sentence could go straight into another brand's memo, it goes, or
+                        it gets a detail only you know.</p>
+
+                    <p><strong>Sign only what you'd defend.</strong> In a
+                        <a href="https://arxiv.org/abs/2402.01536">36-person brainstorming study</a>, participants
+                        felt less responsible for ideas they generated with ChatGPT than for ideas from another
+                        creativity tool. That's the risk: work you feel less ownership of. Before
+                        something goes out under your name, close the chat window. If someone asks why you think
+                        uptake stalled, can you make the case yourself, claim by claim?</p>
+
+                    <h3>Start here: the highlight test</h3>
+                    <p>Take the last memo or deck you wrote with AI help. Highlight every sentence that uses
+                        your data or something you saw. Count them. That's how often the draft draws on what only
+                        you know. If it's close to zero, rewrite one paragraph from your own notes, put the two
+                        side by side, and ask which one better explains the decision.</p>
+
+                    <p>Choosing among options and editing against the defaults both depend on knowing what
+                        good looks like. That's the next post in this series, coming soon: <em>To Survive in the Era of AI, You
+                        Need a Good Sense of Taste</em>.</p>
+
+                    <p class="disclaimer-text">This post draws on published studies and preprints. The
+                        stalled-region example is hypothetical, and nothing here describes any employer's systems, programs, or
+                        plans. All views are my own.</p>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>© 2026 Zhi Wang • Designed with intention and care</p>
+        </footer>
+    </div>
+    <script src="../../site-config.js"></script>
+</body>
+
+</html>
